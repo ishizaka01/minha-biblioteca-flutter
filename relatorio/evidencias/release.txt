@@ -1,0 +1,29 @@
+> git describe --tags; git rev-parse HEAD
+v1.1.0
+0ce784685663d8a474268818ee5be9a2471824dd
+> flutter --version
+Flutter 3.50.1 - channel stable - https://github.com/flutter/flutter.git
+> Get-Item / Get-FileHash -Algorithm SHA256
+app-release.apk  53872427 bytes  SHA-256 508B51DA3496076EF1E0767AF2DBECCD3C5F690C51FFAC797A77B2968166CA5C
+app-release.aab  55111458 bytes  SHA-256 448AD09D1297232B0FD380C094FDB891B108177E5B4697C72996597D2C66488A
+> apksigner verify --verbose --print-certs app-release.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Number of signers: 1
+Signer #1 certificate DN: CN=Henrique Candido Ishizaka, OU=Desenvolvimento Mobile II, O=Unilavras, C=BR
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+> aapt dump badging (identidade)
+package: name='com.example.meu_primeiro_app' versionCode='2' versionName='1.1.0' compileSdkVersion='37'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.CAMERA'
+application-label:'Minha Biblioteca'
+> adb -s emulator-5554 install -r app-release.apk
+Success
+> adb shell dumpsys package com.example.meu_primeiro_app | versionName
+versionCode=2 minSdk=24 targetSdk=36
+versionName=1.1.0
+> adb shell getprop ro.build.version.release / ro.product.model
+Android 16 (API 36), sdk_gphone64_x86_64

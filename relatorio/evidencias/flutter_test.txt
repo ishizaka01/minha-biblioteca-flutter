@@ -1,0 +1,55 @@
+> flutter test --reporter expanded   (resumo: arquivo: teste -> resultado)
+  success book_api_service_test.dart: BookApiService converte a resposta da Open Library em OnlineBook
+  success book_api_service_test.dart: BookApiService usa valores padrao quando faltam campos
+  success book_api_service_test.dart: BookApiService lanca erro quando o status nao e 200
+  success book_api_service_test.dart: BookApiService lanca FormatException quando a resposta e invalida
+  success auth_viewmodel_test.dart: AuthViewModel valida campos vazios sem chamar o serviço
+  success auth_viewmodel_test.dart: AuthViewModel valida formato do e-mail
+  success auth_viewmodel_test.dart: AuthViewModel login com sucesso abre a sessão e encerra o loading
+  success auth_viewmodel_test.dart: AuthViewModel login com senha errada informa erro genérico
+  success auth_viewmodel_test.dart: AuthViewModel cadastro exige senha com pelo menos 6 caracteres
+  success auth_viewmodel_test.dart: AuthViewModel cadastro grava o nome do usuário
+  success auth_viewmodel_test.dart: AuthViewModel logout encerra a sessão e limpa o cache local
+  success auth_viewmodel_test.dart: AuthViewModel mesma mensagem para e-mail inexistente e senha errada
+  success book_repository_test.dart: BookRepository + BookCacheService (offline) online: devolve dados do servidor e atualiza o cache
+  success book_repository_test.dart: BookRepository + BookCacheService (offline) offline: devolve o cache e sinaliza a origem
+  success book_repository_test.dart: BookRepository + BookCacheService (offline) offline sem cache propaga o erro
+  success book_repository_test.dart: BookRepository + BookCacheService (offline) cache é separado por UID e apagado no logout
+  success book_repository_test.dart: BookRepository + BookCacheService (offline) cache corrompido é descartado
+  success book_viewmodel_test.dart: BookViewModel deve carregar os livros
+  success book_viewmodel_test.dart: BookViewModel deve cadastrar um livro
+  success book_viewmodel_test.dart: BookViewModel deve editar um livro
+  success book_viewmodel_test.dart: BookViewModel deve excluir um livro
+  success book_viewmodel_test.dart: BookViewModel deve informar erro quando não conseguir cadastrar
+  success book_viewmodel_test.dart: BookViewModel deve informar erro quando não conseguir carregar
+  success book_viewmodel_test.dart: BookViewModel estado vai de loading para vazio e depois sucesso
+  success book_viewmodel_test.dart: BookViewModel erro e recuperação com nova tentativa
+  success book_viewmodel_test.dart: BookViewModel dados do cache bloqueiam escrita (modo somente leitura)
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) câmera permitida guarda a foto
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) permissão negada sugere a galeria e não muda a capa
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) negada permanentemente mostra atalho das Configurações
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) cancelar mantém a capa anterior
+  success book_search_viewmodel_test.dart: BookSearchViewModel começa no estado idle
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) câmera indisponível orienta usar a galeria
+  success book_search_viewmodel_test.dart: BookSearchViewModel pesquisa vazia gera erro sem chamar a API
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) galeria (alternativa sem permissão) e remoção da capa
+  success cover_picker_viewmodel_test.dart: CoverPickerViewModel (recurso nativo) imagem grande é recusada
+  success book_search_viewmodel_test.dart: BookSearchViewModel loading -> success com resultados
+  success book_search_viewmodel_test.dart: BookSearchViewModel pesquisa sem resultados vai para o estado vazio
+  success book_search_viewmodel_test.dart: BookSearchViewModel falha vai para erro e retry recupera
+  success book_search_viewmodel_test.dart: BookSearchViewModel resultado do cache é sinalizado
+  success book_search_viewmodel_test.dart: BookSearchViewModel adiciona livro da pesquisa na biblioteca do usuário
+  success book_search_viewmodel_test.dart: BookSearchViewModel falha ao adicionar retorna false
+  success empty_library_view_test.dart: deve exibir a biblioteca vazia
+  success home_view_test.dart: HomeView (estados da biblioteca) mostra loading e depois o estado vazio
+  success home_view_test.dart: HomeView (estados da biblioteca) erro mostra "Tentar novamente" e recupera
+  success widget_test.dart: Widget EmptyLibraryView deve apresentar a mensagem de biblioteca vazia
+  success home_view_test.dart: HomeView (estados da biblioteca) modo offline mostra aviso e bloqueia o cadastro
+  success widget_test.dart: Widget EmptyLibraryView deve executar o botão adicionar livro
+  success login_view_test.dart: LoginView campos vazios mostram validação
+  success home_view_test.dart: HomeView (estados da biblioteca) câmera negada mostra alternativa da galeria
+  success login_view_test.dart: LoginView senha errada mostra erro e continua no login
+  success home_view_test.dart: HomeView (estados da biblioteca) sem sessão redireciona para o login
+  success login_view_test.dart: LoginView login válido abre a biblioteca protegida
+  success login_view_test.dart: LoginView link leva para a tela de cadastro
+53 testes, 53 aprovados: All tests passed!

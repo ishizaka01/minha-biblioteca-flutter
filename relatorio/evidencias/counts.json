@@ -1,0 +1,12 @@
+{
+ "book_api_service_test.dart": 4,
+ "auth_viewmodel_test.dart": 8,
+ "book_repository_test.dart": 5,
+ "book_viewmodel_test.dart": 9,
+ "cover_picker_viewmodel_test.dart": 7,
+ "book_search_viewmodel_test.dart": 8,
+ "empty_library_view_test.dart": 1,
+ "home_view_test.dart": 5,
+ "widget_test.dart": 2,
+ "login_view_test.dart": 4
+}

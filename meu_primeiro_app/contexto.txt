@@ -1,0 +1,515 @@
+Minha Biblioteca — Contexto completo para continuidade no Claude
+Projeto: Minha Biblioteca
+
+Repositório GitHub: https://github.com/ishizaka01/minha-biblioteca-flutter
+
+Diretório local: C:\Users\ishizaka\Desktop\Nova pasta\meu_primeiro_app
+
+Tecnologias: Flutter, Dart, Firebase, Cloud Firestore e Open Library API.
+
+Objetivo: concluir o desenvolvimento, validar os requisitos acadêmicos, finalizar a documentação e deixar o projeto pronto para entrega.
+
+1. Instruções iniciais para assumir o projeto
+Você está assumindo um projeto Flutter já desenvolvido parcialmente e que passou por diversas etapas de implementação, correções, testes e geração de versões Android.
+
+Seu trabalho não é começar novamente.
+
+Primeiro, examine o código-fonte completo, entenda a arquitetura, identifique o estado atual e compare a implementação com os requisitos originais da atividade acadêmica.
+
+Regras obrigatórias:
+- Não apague funcionalidades existentes.
+- Não recrie arquivos sem antes verificar o conteúdo atual.
+- Não substitua tecnologias sem necessidade.
+- Não invente requisitos acadêmicos.
+- Não considere uma funcionalidade concluída sem verificar seu funcionamento.
+- Não altere a configuração do Firebase sem entender a configuração existente.
+- Preserve a arquitetura e os testes que já funcionam.
+- Faça backups ou utilize commits antes de alterações importantes.
+- Explique as alterações e indique os arquivos modificados.
+- Execute testes e análise estática após cada etapa relevante.
+2. Sobre o aplicativo
+O projeto se chama Minha Biblioteca.
+
+É um aplicativo mobile de gerenciamento de biblioteca pessoal, desenvolvido com Flutter e Dart.
+
+A proposta é permitir que usuários tenham uma biblioteca própria, pesquisem livros, adicionem obras à coleção e administrem seus registros.
+
+O aplicativo utiliza autenticação Firebase e armazenamento de dados no Cloud Firestore.
+
+A pesquisa de livros utiliza a Open Library API.
+3. Tecnologias e arquitetura
+Tecnologia	Responsabilidade
+Flutter	Desenvolvimento mobile
+Dart	Linguagem principal
+Firebase Authentication	Autenticação
+Cloud Firestore	Persistência dos livros
+Open Library API	Pesquisa de livros
+MVVM	Organização da aplicação
+Repository Pattern	Abstração do acesso aos dados
+Flutter Test	Testes automatizados
+
+A arquitetura implementada utiliza separação entre:
+- models: representação dos dados.
+- services: comunicação com Firebase e APIs.
+- repositories: acesso e organização dos dados.
+- viewmodels: regras de apresentação e estado.
+- views: interfaces do aplicativo.
+- widgets: componentes reutilizáveis.
+Os nomes e a distribuição exata dos arquivos devem ser confirmados no projeto real.
+4. Funcionalidades desenvolvidas
+Estas são as funcionalidades que já foram trabalhadas durante o desenvolvimento.
+
+Autenticação
+- Tela de login.
+- Cadastro de usuários.
+- Integração com Firebase Authentication.
+- Logout.
+- Navegação entre telas de autenticação e aplicação.
+Biblioteca pessoal
+- Carregamento dos livros.
+- Cadastro de livros.
+- Edição de livros.
+- Exclusão de livros.
+- Organização dos registros por usuário.
+- Tela principal da biblioteca.
+- Estado de biblioteca vazia.
+Pesquisa de livros
+- Integração com Open Library API.
+- Pesquisa externa de livros.
+- Exibição dos resultados.
+- Pesquisa de títulos como Harry Potter e One Piece, que foi testada anteriormente e funcionou.
+Firebase
+- Firebase Authentication.
+- Cloud Firestore.
+- Persistência dos livros por usuário.
+Atenção: verifique se todas essas funcionalidades continuam funcionando na versão atual e se estão implementadas de forma completa.
+5. Configuração do Firebase
+Foi necessário criar o Cloud Firestore porque inicialmente as regras utilizadas eram de Cloud Firestore, mas estavam sendo inseridas no Realtime Database.
+
+O problema original era:
+
+Line 1: Parse error
+
+A causa foi a incompatibilidade entre as linguagens de regras dos dois serviços.
+
+Posteriormente, o Cloud Firestore foi criado pelo Firebase Console.
+
+A estrutura de segurança planejada e utilizada como referência foi:
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId}/books/{bookId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+  }
+}
+
+
+O caminho dos livros é:
+
+users/{userId}/books/{bookId}
+
+Cada usuário deve ter acesso apenas aos próprios livros.
+
+O que verificar:
+- Se as regras estão publicadas no Firestore correto.
+- Se a autenticação é obrigatória.
+- Se um usuário não consegue acessar os livros de outro.
+- Se a aplicação utiliza exatamente a mesma estrutura de documentos.
+- Se as consultas do Firestore respeitam as regras de segurança.
+Não enfraqueça as regras para fazer os testes passarem.
+6. Testes automatizados
+Durante o desenvolvimento, houve um problema nos testes do BookViewModel.
+
+O erro original foi:
+
+No Firebase App '[DEFAULT]' has been created
+
+A causa era a inicialização indireta do Firebase ao criar um repositório falso nos testes.
+
+O problema foi corrigido com ajustes na construção dos objetos e na implementação dos testes.
+
+Resultado confirmado posteriormente:
+flutter test test/book_viewmodel_test.dart
+
++6: All tests passed!
+
+
+Depois, também foi corrigido o teste padrão do Flutter (widget_test.dart), que ainda esperava encontrar o contador de exemplo do projeto inicial.
+
+Resultado confirmado:
+flutter test
+
+00:04 +9: All tests passed!
+
+
+Também foi executado:
+flutter analyze
+
+
+Resultado:
+No issues found!
+
+
+O projeto passou por:
+dart format lib test
+flutter analyze
+flutter test
+
+
+Sua tarefa agora:
+- Reexecutar todos os testes.
+- Conferir se os nove testes continuam passando.
+- Identificar se faltam testes para autenticação, pesquisa e widgets.
+- Criar testes adicionais quando forem necessários.
+- Não remover testes para esconder falhas.
+7. Migração do Material UI
+Foi identificada uma série de avisos relacionados a:
+
+package:flutter/material.dart
+
+O ambiente Flutter utilizado apresentou uma recomendação de migração para:
+
+package:material_ui/material_ui.dart
+
+Foi executado:
+flutter pub add material_ui
+
+
+E posteriormente:
+dart fix --apply --code=migrate_design_widgets
+
+
+Foram realizadas 11 correções em 11 arquivos.
+
+Depois disso:
+flutter analyze
+
+No issues found!
+
+
+E:
+flutter test
+
++9: All tests passed!
+
+
+Preserve a implementação atual. Verifique a compatibilidade das dependências antes de atualizar qualquer pacote.
+8. Arquivos e organização
+Entre os arquivos que foram trabalhados durante o desenvolvimento estão:
+lib/
+  main.dart
+
+  models/
+
+  services/
+    auth_service.dart
+    book_service.dart
+
+  repositories/
+    auth_repository.dart
+    book_repository.dart
+
+  viewmodels/
+    auth_viewmodel.dart
+    book_viewmodel.dart
+    book_search_viewmodel.dart
+
+  views/
+    home_view.dart
+    login_view.dart
+    register_view.dart
+    search_books_view.dart
+
+  widgets/
+    empty_library_view.dart
+
+test/
+  book_viewmodel_test.dart
+  widget_test.dart
+  empty_library_view_test.dart
+
+
+Essa é uma referência baseada nos arquivos mencionados durante o desenvolvimento, não uma listagem garantida de todos os arquivos atuais.
+
+Examine o projeto inteiro e documente sua estrutura real.
+9. Geração do aplicativo Android
+O projeto já conseguiu gerar as duas versões de distribuição Android.
+
+APK:
+flutter build apk --release
+
+
+Resultado confirmado:
+Built build\app\outputs\flutter-apk\app-release.apk
+(51.2MB)
+
+
+AAB:
+flutter build appbundle --release
+
+
+Resultado confirmado:
+Built build\app\outputs\bundle\release\app-release.aab
+(52.4MB)
+
+
+Portanto, os dois formatos de distribuição foram gerados com sucesso.
+10. Assinatura Android
+Foi configurada uma chave de assinatura para a versão de produção.
+
+O usuário gerou a chave com keytool, depois de resolver o problema de o comando não estar disponível no PATH do Windows.
+
+Arquivo da chave:
+
+C:\Users\ishizaka\upload-keystore.jks
+
+Arquivo de configuração:
+
+android/key.properties
+
+A configuração contém:
+storePassword=SENHA_PRIVADA
+keyPassword=SENHA_PRIVADA
+keyAlias=upload
+storeFile=C:/Users/ishizaka/upload-keystore.jks
+
+
+Os valores acima são apenas uma representação da estrutura. Nunca solicite ou imprima as senhas reais.
+
+Inicialmente, houve um erro:
+Keystore file not set for signing config release
+
+
+O problema foi corrigido quando as senhas foram preenchidas corretamente nos dois campos.
+
+Depois disso, o APK e o AAB foram gerados.
+
+Cuidados obrigatórios:
+- Não enviar key.properties ao GitHub.
+- Não enviar arquivos .jks ou .keystore.
+- Não colocar senhas no código.
+- Não gerar uma nova chave sem necessidade.
+- Não perder a chave original, pois ela poderá ser necessária para atualizações futuras do aplicativo.
+11. GitHub
+O repositório foi criado pelo usuário:
+
+https://github.com/ishizaka01/minha-biblioteca-flutter
+
+Nome:
+
+minha-biblioteca-flutter
+
+Descrição planejada:
+
+Aplicativo mobile desenvolvido em Flutter e Dart para gerenciamento de biblioteca pessoal, com autenticação Firebase, CRUD de livros no Cloud Firestore, pesquisa pela Open Library API, cache local e seleção de capas pela galeria. Projeto acadêmico utilizando arquitetura MVVM.
+
+Durante a configuração, foram executados:
+- git init
+- Configuração da branch main.
+- git add .
+- Criação do primeiro commit.
+- Configuração do remoto origin.
+Em uma verificação anterior foi informado o commit:
+
+9fcab0d
+
+Entretanto, o estado final do repositório remoto e a publicação desse commit precisam ser confirmados.
+
+Primeiro, execute:
+git status
+git remote -v
+git log -1 --oneline
+git branch
+
+
+Confirme que nenhum arquivo privado foi incluído no commit:
+git ls-tree -r --name-only HEAD
+
+
+Procure por:
+- android/key.properties
+- *.jks
+- *.keystore
+- .env
+Se estiver tudo correto e o remoto estiver configurado:
+git push -u origin main
+
+
+Depois, caso ainda não exista a tag:
+git tag -a v1.0.0 -m "Versão final Minha Biblioteca"
+git push origin v1.0.0
+
+
+Não recrie o repositório e não sobrescreva histórico sem verificar o estado existente.
+12. README e documentação
+Já foi iniciada a preparação da documentação do projeto.
+
+Foram elaborados:
+- README.md.
+- Guia de publicação no GitHub.
+- Relatório acadêmico em PDF.
+A existência desses materiais em uma etapa anterior não garante que estejam atualmente na raiz do repositório.
+
+Verifique isso e finalize os arquivos.
+
+O README deve conter:
+- Nome e apresentação do projeto.
+- Objetivo.
+- Funcionalidades.
+- Tecnologias.
+- Arquitetura.
+- Estrutura de pastas.
+- Configuração do Firebase.
+- Configuração da API.
+- Dependências.
+- Instruções de instalação.
+- Execução local.
+- Execução dos testes.
+- Geração de APK e AAB.
+- Capturas de tela.
+- Informações de autoria.
+Não publique senhas, tokens, arquivos de assinatura ou credenciais privadas.
+13. Relatório acadêmico em PDF
+O relatório precisa ser finalizado com base na implementação real.
+
+Estrutura sugerida:
+1. Capa.
+2. Introdução.
+3. Objetivo geral.
+4. Objetivos específicos.
+5. Tecnologias utilizadas.
+6. Requisitos funcionais.
+7. Requisitos não funcionais.
+8. Arquitetura MVVM.
+9. Implementação do Firebase.
+10. Implementação da pesquisa de livros.
+11. Persistência de dados.
+12. Testes realizados.
+13. Resultados obtidos.
+14. Dificuldades e soluções.
+15. Conclusão.
+16. Referências.
+Informações acadêmicas que precisam ser confirmadas:
+- Nome completo do aluno.
+- Matrícula.
+- Instituição.
+- Disciplina.
+- Professor.
+- Turma.
+- Data de entrega.
+Não invente informações acadêmicas.
+
+Inclua capturas reais do aplicativo e evidências dos testes.
+14. O que ainda precisa ser verificado e concluído
+Esta é a lista de trabalho que deve orientar a conclusão.
+
+Prioridade 1 — Requisitos acadêmicos
+- Localizar o enunciado original da atividade.
+- Identificar todos os requisitos obrigatórios.
+- Comparar cada requisito com o código implementado.
+- Identificar funcionalidades ausentes.
+- Corrigir divergências.
+- Garantir que o projeto correto seja o Minha Biblioteca, sem confundi-lo com outros projetos acadêmicos.
+Prioridade 2 — Aplicativo
+- Testar login.
+- Testar cadastro.
+- Testar logout.
+- Testar pesquisa de livros.
+- Testar adição de livros.
+- Testar edição.
+- Testar exclusão.
+- Testar persistência após fechar e abrir o aplicativo.
+- Testar isolamento entre usuários.
+- Testar tratamento de erros e ausência de conexão.
+- Verificar a experiência visual em dispositivos Android.
+Prioridade 3 — Qualidade
+- Executar flutter analyze.
+- Executar flutter test.
+- Corrigir problemas encontrados.
+- Verificar dependências desatualizadas.
+- Revisar arquitetura e tratamento de erros.
+- Garantir que a aplicação não dependa de configurações locais não documentadas.
+Prioridade 4 — Android
+- Verificar assinatura release.
+- Gerar APK novamente.
+- Gerar AAB novamente.
+- Instalar e testar o APK em dispositivo Android.
+- Verificar permissões e configurações.
+- Confirmar que a versão final funciona fora do ambiente de desenvolvimento.
+Prioridade 5 — GitHub
+- Conferir .gitignore.
+- Conferir se não existem credenciais no histórico público.
+- Confirmar publicação da branch main.
+- Publicar tag v1.0.0.
+- Colocar README definitivo na raiz.
+- Verificar se os arquivos estão acessíveis publicamente.
+Prioridade 6 — Entrega acadêmica
+- Finalizar relatório PDF.
+- Inserir informações acadêmicas reais.
+- Inserir capturas de tela.
+- Incluir resultados reais dos testes.
+- Inserir URL do GitHub.
+- Informar versões e artefatos gerados.
+- Conferir ortografia e formatação.
+- Preparar os arquivos finais de entrega.
+15. Comandos finais de validação
+Execute na raiz do projeto:
+flutter clean
+flutter pub get
+dart format lib test
+flutter analyze
+flutter test
+flutter build apk --release
+flutter build appbundle --release
+
+
+Depois verifique os artefatos:
+Get-Item build\app\outputs\flutter-apk\app-release.apk
+Get-Item build\app\outputs\bundle\release\app-release.aab
+
+
+E gere os hashes:
+Get-FileHash build\app\outputs\flutter-apk\app-release.apk -Algorithm SHA256
+Get-FileHash build\app\outputs\bundle\release\app-release.aab -Algorithm SHA256
+
+
+Só registre os resultados depois de executar os comandos com sucesso.
+16. Instrução final para o Claude
+Quero que você assuma a responsabilidade de concluir este projeto.
+
+Trabalhe de forma organizada e não faça alterações desnecessárias.
+
+Comece examinando todos os arquivos do repositório e identificando o que está pronto e o que falta.
+
+Em seguida, solicite ou localize o enunciado original da atividade acadêmica. Esse documento é essencial para confirmar que o Minha Biblioteca atende ao trabalho de Desenvolvimento Mobile solicitado pelo professor.
+
+Monte uma tabela com três situações:
+- CONCLUÍDO: funcionalidade implementada e comprovada.
+- PARCIAL: existe implementação, mas falta validação ou alguma parte.
+- PENDENTE: ainda precisa ser desenvolvido.
+Para cada pendência, informe:
+1. O que precisa ser feito.
+2. Por que precisa ser feito.
+3. Quais arquivos serão modificados.
+4. Como implementar.
+5. Como testar.
+6. Qual resultado comprova a conclusão.
+Não pare na documentação: corrija o código quando necessário, execute os testes, valide o aplicativo e prepare a entrega final.
+
+Ao terminar, entregue:
+- Código-fonte completo.
+- Repositório GitHub atualizado.
+- README.md definitivo.
+- APK release.
+- AAB release.
+- Relatório acadêmico em PDF.
+- Evidências de testes.
+- Lista dos requisitos atendidos.
+- Lista de eventuais limitações restantes.
+Importante: não declare o trabalho 100% concluído até que todos os requisitos originais tenham sido conferidos e as funcionalidades tenham sido validadas.
+
+O objetivo é entregar um projeto funcional, organizado, documentado e pronto para avaliação acadêmica.

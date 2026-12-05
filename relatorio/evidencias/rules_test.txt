@@ -1,0 +1,14 @@
+> npm test  (firebase emulators:exec --only firestore --project demo-minha-biblioteca "node --test rules.test.mjs")
+✔ PERMITIDO: dona lê o próprio livro (2551.1165ms)
+✔ PERMITIDO: dona lista a própria coleção (225.6478ms)
+✔ PERMITIDO: dona cria, atualiza e remove (CRUD) (106.1939ms)
+✔ NEGADO: outro usuário lê o livro da A (80.3847ms)
+✔ NEGADO: outro usuário lista a coleção da A (93.0463ms)
+✔ NEGADO: outro usuário altera ou apaga o livro da A (121.0765ms)
+✔ NEGADO: outro usuário cria livro no caminho da A (83.0065ms)
+✔ NEGADO: sem login não lê nem escreve (108.2365ms)
+✔ NEGADO: caminho fora de users/{uid}/books (106.4526ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
++  Script exited successfully (code 0)

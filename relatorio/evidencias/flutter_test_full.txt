@@ -1,0 +1,55 @@
+00:00 +0: loading test/auth_viewmodel_test.dart
+00:00 +0: test/auth_viewmodel_test.dart: AuthViewModel valida campos vazios sem chamar o serviço
+00:00 +1: test/book_api_service_test.dart: BookApiService converte a resposta da Open Library em OnlineBook
+00:00 +2: test/book_api_service_test.dart: BookApiService converte a resposta da Open Library em OnlineBook
+00:00 +3: test/book_api_service_test.dart: BookApiService converte a resposta da Open Library em OnlineBook
+00:00 +4: test/auth_viewmodel_test.dart: AuthViewModel login com senha errada informa erro genérico
+00:00 +5: test/auth_viewmodel_test.dart: AuthViewModel login com senha errada informa erro genérico
+00:00 +6: test/book_api_service_test.dart: BookApiService lanca erro quando o status nao e 200
+00:00 +7: test/auth_viewmodel_test.dart: AuthViewModel cadastro exige senha com pelo menos 6 caracteres
+00:00 +8: test/book_api_service_test.dart: BookApiService lanca FormatException quando a resposta e invalida
+00:00 +9: test/auth_viewmodel_test.dart: AuthViewModel cadastro grava o nome do usuário
+00:00 +10: test/auth_viewmodel_test.dart: AuthViewModel logout encerra a sessão e limpa o cache local
+00:00 +11: test/auth_viewmodel_test.dart: AuthViewModel mesma mensagem para e-mail inexistente e senha errada
+00:01 +12: test/book_repository_test.dart: BookRepository + BookCacheService (offline) online: devolve dados do servidor e atualiza o cache
+00:01 +13: test/book_repository_test.dart: BookRepository + BookCacheService (offline) offline: devolve o cache e sinaliza a origem
+00:01 +14: test/book_repository_test.dart: BookRepository + BookCacheService (offline) offline sem cache propaga o erro
+00:01 +15: test/book_repository_test.dart: BookRepository + BookCacheService (offline) cache é separado por UID e apagado no logout
+00:01 +16: test/book_repository_test.dart: BookRepository + BookCacheService (offline) cache corrompido é descartado
+00:02 +17: test/book_search_viewmodel_test.dart: BookSearchViewModel começa no estado idle
+00:02 +18: test/book_search_viewmodel_test.dart: BookSearchViewModel pesquisa vazia gera erro sem chamar a API
+00:02 +19: test/book_search_viewmodel_test.dart: BookSearchViewModel loading -> success com resultados
+00:02 +20: test/book_search_viewmodel_test.dart: BookSearchViewModel pesquisa sem resultados vai para o estado vazio
+00:02 +21: test/book_search_viewmodel_test.dart: BookSearchViewModel falha vai para erro e retry recupera
+00:02 +22: test/book_search_viewmodel_test.dart: BookSearchViewModel resultado do cache é sinalizado
+00:02 +23: test/book_search_viewmodel_test.dart: BookSearchViewModel adiciona livro da pesquisa na biblioteca do usuário
+00:02 +24: test/book_search_viewmodel_test.dart: BookSearchViewModel falha ao adicionar retorna false
+00:03 +25: test/book_viewmodel_test.dart: BookViewModel deve carregar os livros
+00:03 +26: test/book_viewmodel_test.dart: BookViewModel deve cadastrar um livro
+00:03 +27: test/book_viewmodel_test.dart: BookViewModel deve editar um livro
+00:03 +28: test/book_viewmodel_test.dart: BookViewModel deve excluir um livro
+00:03 +29: test/book_viewmodel_test.dart: BookViewModel deve informar erro quando não conseguir cadastrar
+00:03 +30: test/book_viewmodel_test.dart: BookViewModel deve informar erro quando não conseguir carregar
+00:03 +31: test/book_viewmodel_test.dart: BookViewModel estado vai de loading para vazio e depois sucesso
+00:03 +32: test/book_viewmodel_test.dart: BookViewModel erro e recuperação com nova tentativa
+00:03 +33: test/book_viewmodel_test.dart: BookViewModel dados do cache bloqueiam escrita (modo somente leitura)
+00:06 +34: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +35: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +36: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +37: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +38: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +39: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +40: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:07 +41: test/empty_library_view_test.dart: deve exibir a biblioteca vazia
+00:08 +42: test/home_view_test.dart: HomeView (estados da biblioteca) mostra loading e depois o estado vazio
+00:08 +43: test/login_view_test.dart: LoginView campos vazios mostram validação
+00:09 +44: test/login_view_test.dart: LoginView campos vazios mostram validação
+00:09 +45: test/login_view_test.dart: LoginView campos vazios mostram validação
+00:09 +46: test/login_view_test.dart: LoginView campos vazios mostram validação
+00:09 +47: test/login_view_test.dart: LoginView campos vazios mostram validação
+00:09 +48: test/home_view_test.dart: HomeView (estados da biblioteca) câmera negada mostra alternativa da galeria
+00:09 +49: test/home_view_test.dart: HomeView (estados da biblioteca) câmera negada mostra alternativa da galeria
+00:09 +50: test/login_view_test.dart: LoginView login válido abre a biblioteca protegida
+00:09 +51: test/login_view_test.dart: LoginView login válido abre a biblioteca protegida
+00:09 +52: test/login_view_test.dart: LoginView link leva para a tela de cadastro
+00:10 +53: All tests passed!

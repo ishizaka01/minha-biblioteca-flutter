@@ -1,0 +1,63 @@
+00:00 +0: loading integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                          
+Note: C:\Users\User\AppData\Local\Pub\Cache\hosted\pub.dev\cloud_firestore-7.2.0\android\src\main\java\io\flutter\plugins\firebase\firestore\utils\PipelineStageHandlers.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=46eff3d4-9d3e-4b04-a40d-e1c5dc6a9ed2, currentDir=C:\Users\User\Documents\Henrique Trabalho Mobil\meu_primeiro_app\meu_primeiro_app\android}
+Attempting to read last messages from the daemon log...
+Daemon pid: 13524
+  log file: C:\Users\User\.gradle\daemon\9.5.0\daemon-13524.out.log
+----- Last 20 lines from daemon log file - daemon-13524.out.log -----
+2026-12-04T21:55:00.466-0300 [INFO] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Received command: Build{id=46eff3d4-9d3e-4b04-a40d-e1c5dc6a9ed2, currentDir=C:\Users\User\Documents\Henrique Trabalho Mobil\meu_primeiro_app\meu_primeiro_app\android}.
+2026-12-04T21:55:00.466-0300 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Starting executing command: Build{id=46eff3d4-9d3e-4b04-a40d-e1c5dc6a9ed2, currentDir=C:\Users\User\Documents\Henrique Trabalho Mobil\meu_primeiro_app\meu_primeiro_app\android} with connection: socket connection from /127.0.0.1:60664 to /127.0.0.1:62808.
+2026-12-04T21:55:00.472-0300 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: started DaemonCommandExecution[command = Build{id=46eff3d4-9d3e-4b04-a40d-e1c5dc6a9ed2, currentDir=C:\Users\User\Documents\Henrique Trabalho Mobil\meu_primeiro_app\meu_primeiro_app\android}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:60664 to /127.0.0.1:62808] after 3.6212999999999997 minutes of idle
+2026-12-04T21:55:00.472-0300 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as busy, address: [cf062b2a-5f03-4f35-864f-634b2305846d port:60664, addresses:[localhost/127.0.0.1]]
+2026-12-04T21:55:00.473-0300 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [cf062b2a-5f03-4f35-864f-634b2305846d port:60664, addresses:[localhost/127.0.0.1]]
+2026-12-04T21:55:00.482-0300 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-04T21:55:00.485-0300 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-04T21:55:00.496-0300 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-04T21:55:00.498-0300 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-12-04T21:55:00.499-0300 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-04T21:55:00.500-0300 [INFO] [org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy] Daemon is about to start building Build{id=46eff3d4-9d3e-4b04-a40d-e1c5dc6a9ed2, currentDir=C:\Users\User\Documents\Henrique Trabalho Mobil\meu_primeiro_app\meu_primeiro_app\android}. Dispatching build started information...
+2026-12-04T21:55:00.501-0300 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 820: dispatching org.gradle.launcher.daemon.protocol.BuildStarted@538b5852
+2026-12-04T21:55:00.508-0300 [DEBUG] [org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment] Configuring env variables: [PATH, POWERSHELL_EXECUTABLE, SESSIONNAME, ALLUSERSPROFILE, CLAUDE_CODE_DISABLE_TERMINAL_TITLE, COREPACK_ENABLE_AUTO_PIN, PROGRAMFILES, PSMODULEPATH, NODEFAULTCURRENTDIRECTORYINEXEPATH, DIRNAME, CLAUDE_AGENT_SDK_MCP_NO_PREFIX, USERNAME, API_TIMEOUT_MS, PWD, CMD_LINE_ARGS, EXIT_WITH_ERRORLEVEL, PATHEXT, EFC_2820_4126798990, SNAPSHOT_PATH, CLAUDE_EFFORT, DISABLE_MICROCOMPACT, CLAUDE_CODE_DESKTOP_APP_VERSION, CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH, HOMEPATH, PROCESSOR_IDENTIFIER, BUN_ENABLE_CRASH_REPORTING, PUBLIC, USE_LOCAL_OAUTH, ANTHROPIC_BASE_URL, CACHE_DIR, EXEPATH, SHLVL, ZES_ENABLE_SYSMAN, _SKIP, JAVA_HOME, FLUTTER_TOOLS_DIR, PROMPT, GIT_EDITOR, PROGRAMFILES(X86), TERM, EFC_2820_2283032206, CLAUDE_CODE_MESSAGING_TOKEN, MSYSTEM, =C:, APPDATA, ANTHROPIC_AUTH_TOKEN, CLAUDE_CODE_SESSION_ID, JAVA_EXE, CLAUDE_CODE_AUTO_MODE_SERVER, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_ACCOUNT_UUID, EFC_2820_1592913036, _, CLAUDE_CODE_EXECPATH, DART, CLAUDE_PID, COMPUTERNAME, CLAUDE_CODE_SIMPLE, NODE_USE_SYSTEM_CA, MCP_CONNECTION_NONBLOCKING, EFC_2820_1262719628, APP_BASE_NAME, PYTHONDONTWRITEBYTECODE, FLUTTER_ALREADY_LOCKED, HOMEDRIVE, CLAUDE_CODE_HOST_SHORT_SCRATCHPAD, NUMBER_OF_PROCESSORS, CLAUDE_CODE_DISABLE_CRON, CLAUDE_CODE_STARTUP_FAILURE_RESULTS, EFC_2820_3789132940, USERDOMAIN_ROAMINGPROFILE, GRADLE_OPTS, PROCESSOR_LEVEL, SYSTEMDRIVE, CLAUDE_CODE_ORGANIZATION_UUID, PROCESSOR_ARCHITECTURE, DRIVERDATA, CLAUDE_CODE_ENTRYPOINT, CLAUDECODE, PROGRAMDATA, CHOCOLATEYLASTPATHUPDATE, CLAUDE_CODE_EAGER_FLUSH, USE_STAGING_OAUTH, CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES, ONEDRIVE, APP_HOME, MINGIT_PATH, SHELL, CLAUDE_CODE_CHILD_NOTES_DIR, DASH__TOOL, MCP_SERVER_CONNECTION_BATCH_SIZE, AI_AGENT, OLDPWD, SHARED_BIN, WINDIR, CLAUDE_CODE_TERMINAL_MCP_TOOLS, CLAUDE_CODE_REPORT_FINDINGS, DASH__SUPPRESS_ANALYTICS, LOCALAPPDATA, COMMONPROGRAMFILES(X86), USERDOMAIN, DART_SDK_PATH, LOGONSERVER, PLINK_PROTOCOL, FLUTTER_ROOT, ASL.LOG, EFC_2820_2775293581, CLAUDE_CODE_USER_EMAIL, CLAUDE_CODE_EMIT_STARTUP_TIMING, ANTHROPIC_MODEL, PROGRAMW6432, SYSTEMROOT, CHOCOLATEYINSTALL, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY, OS, COMMONPROGRAMW6432, COMMONPROGRAMFILES, COMSPEC, CLAUDE_CODE_MESSAGING_SOCKET, PROCESSOR_REVISION, CLASSPATH, CLAUDE_CODE_ENABLE_ASK_USER_QUESTION_TOOL, CLAUDE_CODE_HOST_SHORT_TEMP_DIRS, CLAUDE_AGENT_SDK_VERSION, CLAUDE_CODE_HOST_SESSION_ID, CLAUDE_PREVIEW_CLASSIFIER_FLOOR, TEMP, USERPROFILE, DISABLE_AUTOUPDATER, TMP, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING, HOME]
+2026-12-04T21:55:00.520-0300 [DEBUG] [org.gradle.launcher.daemon.server.exec.LogToClient] About to start relaying all logs to the client via the connection.
+2026-12-04T21:55:00.522-0300 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 13524). The daemon log file: C:\Users\User\.gradle\daemon\9.5.0\daemon-13524.out.log
+2026-12-04T21:55:00.534-0300 [INFO] [org.gradle.launcher.daemon.server.exec.LogAndCheckHealth] Starting 8th build in daemon [uptime: 35 mins 12.413 secs, performance: 96%, GC rate: 0.00/s, heap usage: 0% of 8 GiB, non-heap usage: 11% of 4 GiB]
+2026-12-04T21:55:00.538-0300 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-12-04T21:55:00.538-0300 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=901f1c97-090b-4bd8-9760-54a8eed842fb,javaHome=C:\Program Files\Android\Android Studio\jbr,javaVersion=25,javaVendor=JetBrains s.r.o.,daemonRegistryDir=C:\Users\User\.gradle\daemon,pid=13524,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=4G,-XX:ReservedCodeCacheSize=512m,-XX:+HeapDumpOnOutOfMemoryError,-Xmx8G,-Dfile.encoding=UTF-8,-Duser.country=BR,-Duser.language=pt,-Duser.variant]
+Note: C:\Users\User\AppData\Local\Pub\Cache\hosted\pub.dev\cloud_firestore-7.2.0\android\src\main\java\io\flutter\plugins\firebase\firestore\utils\PipelineStageHandlers.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.----- End of the daemon log -----
+
+JVM crash log found: file:///C:/Users/User/Documents/Henrique%20Trabalho%20Mobil/meu_primeiro_app/meu_primeiro_app/android/hs_err_pid13524.log
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+Running Gradle task 'assembleDebug'...                            316,5s
+00:00 +0 -1: loading integration_test/app_test.dart [E]
+  Failed to load "integration_test/app_test.dart": Gradle task assembleDebug failed with exit code 1
+  package:flutter_tools/src/base/common.dart 36:3                    throwToolExit
+  package:flutter_tools/src/android/gradle.dart 678:7                AndroidGradleBuilder.buildGradleApp
+  ===== asynchronous gap ===========================
+  package:flutter_tools/src/android/gradle.dart 256:5                AndroidGradleBuilder.buildApk
+  ===== asynchronous gap ===========================
+  package:flutter_tools/src/android/android_device.dart 560:7        AndroidDevice.startApp
+  ===== asynchronous gap ===========================
+  package:flutter_tools/src/test/integration_test_device.dart 59:39  IntegrationTestTestDevice.start
+  ===== asynchronous gap ===========================
+  package:flutter_tools/src/test/flutter_platform.dart 686:51        FlutterPlatform._startTest.<fn>
+  ===== asynchronous gap ===========================
+  package:flutter_tools/src/base/async_guard.dart 108:24             asyncGuard.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  integration_test/app_test.dart: loading C:/Users/User/Documents/Henrique Trabalho Mobil/meu_primeiro_app/meu_primeiro_app/integration_test/app_test.dart
