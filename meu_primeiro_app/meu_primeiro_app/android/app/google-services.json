@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "284212214357",
+    "project_id": "minha-biblioteca-2007",
+    "storage_bucket": "minha-biblioteca-2007.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284212214357:android:cc763f9277d165ac2cf2dc",
+        "android_client_info": {
+          "package_name": "com.example.meu_primeiro_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBB-wTVFAQTdjV74EBXuD58yyRT7u_PnsI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
